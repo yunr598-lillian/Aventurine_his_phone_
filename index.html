@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aventurine's Trap</title>
+<style>
+/* =========================================
+   Aventurine Luxury Theme - Dark Gold CSS
+   ========================================= */
+
+/* 全局重置与字体 */
+* { margin: 0;
+padding: 0; box-sizing: border-box; font-family: "Helvetica Neue", Helvetica, Arial, "Microsoft Yahei", sans-serif; -webkit-font-smoothing: antialiased;
+}
+
+/* 背景与布局 */
+body { 
+    user-select: none; 
+    -webkit-user-select: none; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    min-height: 100vh;
+background-color: #0f0f0f; /* 深邃黑背景 */
+    background-image: radial-gradient(circle at 50% 50%, #1f1f1f 0%, #000 100%);
+}
+
+/* 滚动条隐藏 */
+::-webkit-scrollbar { width: 0; display: none; }
+
+/* 主容器：手机外壳 */
+.phone-wrapper { 
+    width: 320px; 
+    height: 600px;
+/* 稍微拉长以适应高端感 */
+    background: #121212; 
+    border-radius: 40px; 
+    overflow: hidden; 
+    position: relative;
+box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 25px rgba(212, 175, 55, 0.2); 
+    border: 2px solid #3a3a3a;
+border-top: 2px solid #555;
+    border-bottom: 2px solid #222;
+}
+
+/* 状态栏 */
+.status-bar { 
+    height: 40px; 
+    width: 100%;
+display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 0 20px; 
+    font-size: 12px; 
+    color: #d4af37;
+/* 砂金金 */
+    background: rgba(18, 18, 18, 0.95); 
+    position: absolute; 
+    top: 0; 
+    z-index: 999; 
+    font-weight: 600;
+backdrop-filter: blur(5px);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+}
+
+/* =========================================
+   界面 1：锁屏/欢迎页 (Aventurine Theme)
+   ========================================= */
+#screen-welcome { 
+    width: 100%;
+height: 100%; 
+    background: linear-gradient(160deg, #1a1a1a 0%, #0d0d0d 100%); 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    justify-content: center; 
+    position: absolute; 
+    top: 0;
+left: 0; 
+    z-index: 100; 
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); 
+    cursor: pointer;
+}
+
+/* 头像处理 - 砂金 */
+.avatar-large { 
+    width: 120px; 
+    height: 120px; 
+    border-radius: 50%; 
+    border: 2px solid #d4af37;
+padding: 3px; /* 留白 */
+    overflow: visible; 
+    margin-bottom: 25px; 
+    box-shadow: 0 0 30px rgba(212, 175, 55, 0.15);
+background: transparent; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    font-size: 0; /* 隐藏原有文字 */
+    position: relative;
+}
+
+/* 使用伪元素或者背景图替换头像 */
+.avatar-large::after {
+    content: "";
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background-image: url('https://youke.xn--y7xa690gmna.cn/s1/2026/02/04/6982d4672b9bb.webp');
+    background-size: cover;
+background-position: center;
+    position: absolute;
+    top: 0; left: 0;
+}
+
+.welcome-text { 
+    font-size: 22px; 
+    color: #d4af37; 
+    font-weight: 300;
+letter-spacing: 2px;
+    margin-bottom: 8px; 
+    text-transform: uppercase;
+}
+
+.welcome-bio { 
+    font-size: 11px; 
+    color: #888; 
+    margin-bottom: 30px; 
+    font-style: italic;
+letter-spacing: 0.5px;
+}
+
+/* 内心OS气泡 - 暗黑风 */
+.inner-thought-bubble { 
+    background: rgba(30, 30, 30, 0.8); 
+    padding: 15px;
+border-radius: 4px; 
+    border: 1px solid #4a3b31; 
+    font-size: 11px; 
+    color: #a0a0a0; 
+    max-width: 80%; 
+    text-align: justify; 
+    position: relative;
+box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.inner-thought-bubble::before { 
+    content: "💭 INNER VOICE"; 
+    display: block; 
+    font-weight: bold;
+font-size: 9px; 
+    color: #d4af37; 
+    margin-bottom: 6px; 
+    letter-spacing: 1px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 4px;
+}
+
+.tap-hint { 
+    position: absolute; 
+    bottom: 40px; 
+    font-size: 9px; 
+    color: #555; 
+    letter-spacing: 2px;
+    text-transform: uppercase;
+animation: pulseGold 2s infinite; 
+}
+
+@keyframes pulseGold { 0%, 100% { color: #555; opacity: 0.5; } 50% { color: #d4af37;
+opacity: 1; } }
+
+/* =========================================
+   界面 2：APP主界面
+   ========================================= */
+#screen-app { 
+    width: 100%;
+height: 100%; 
+    background: #121212; 
+    display: none; 
+    flex-direction: column; 
+}
+
+.content-area { 
+    height: 510px; 
+    overflow-y: scroll; 
+    padding-top: 50px;
+padding-bottom: 20px; 
+    background: #121212; 
+}
+
+/* =========================================
+   通用样式：卡片 (Dark Luxury)
+   ========================================= */
+.card { 
+    background: linear-gradient(145deg, #1e1e1e, #181818);
+margin: 15px; 
+    border-radius: 8px; 
+    padding: 18px; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3); 
+    border: 1px solid #2a2a2a; 
+    position: relative;
+}
+/* 金色微光边框效果 */
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 1px;
+background: linear-gradient(90deg, transparent, #d4af37, transparent);
+    opacity: 0.3;
+}
+
+.card-header { 
+    font-size: 13px; 
+    color: #e0e0e0; 
+    font-weight: bold;
+margin-bottom: 10px; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    border-bottom: 1px solid #2a2a2a;
+    padding-bottom: 8px;
+}
+
+.card-time { 
+    font-size: 9px; 
+    color: #666; 
+    text-transform: uppercase;
+}
+
+.card-content { 
+    font-size: 12px;
+color: #aaa; 
+    line-height: 1.6; 
+    margin-bottom: 12px; 
+}
+
+/* 砂金的私欲 - 标注样式 */
+.char-thought { 
+    background: #0d0d0d; 
+    color: #d4af37;
+padding: 12px; 
+    border-radius: 0 0 8px 8px; 
+    font-size: 11px; 
+    margin-top: 8px; 
+    position: relative; 
+    line-height: 1.5; 
+    border-left: 2px solid #d4af37;
+font-style: italic;
+}
+
+.char-thought::before { 
+    content: "🔒 AVENTURINE'S DESIRE"; 
+    display: block; 
+    font-size: 8px; 
+    color: #555; 
+    margin-bottom: 5px;
+font-style: normal;
+    letter-spacing: 1px;
+}
+  
+  
+
+/* 图片占位符美化 */
+.moment-img { 
+    width: 100%; 
+    height: 140px;
+background: #252525 !important; /* 强制覆盖内联颜色 */
+    color: #666 !important;
+    border-radius: 4px; 
+    margin-bottom: 10px; 
+    display: flex; 
+    align-items: center;
+justify-content: center; 
+    font-size: 10px; 
+    border: 1px dashed #333;
+}
+
+/* =========================================
+   模块：纪念日 (清单样式)
+   ========================================= */
+.anniversary-item { 
+    border-bottom: 1px solid #222;
+padding-bottom: 10px; 
+    margin-bottom: 10px; 
+}
+
+.anniversary-tag { 
+    background: transparent; 
+    color: #d4af37; 
+    padding: 2px 0; 
+    font-size: 10px;
+margin-right: 5px; 
+    border: 1px solid #d4af37;
+    padding: 1px 6px;
+    border-radius: 2px;
+}
+
+/* =========================================
+   新：纪念日日期样式修改
+   ========================================= */
+.anniversary-date {
+    font-family: "SimSun", "STSong", serif; /* 宋体 */
+    color: #ffffff !important; /* 白色 */
+}
+
+/* =========================================
+   模块：私密相册
+   ========================================= */
+.photo-grid { display: grid; grid-template-columns: 1fr; gap: 15px;
+}
+.photo-grid div[style*="background"] {
+    background: #000 !important;
+    border: 1px solid #333;
+    color: #888 !important;
+}
+.photo-desc { font-size: 10px;
+color: #555; font-style: normal; margin: 8px 0; letter-spacing: 0.5px; }
+
+/* =========================================
+   模块：悄悄话 (聊天界面)
+   ========================================= */
+.chat-tabs { 
+    display: flex;
+justify-content: center; 
+    margin-bottom: 15px; 
+    background: #181818;
+    padding: 5px;
+    border-radius: 20px;
+    width: fit-content;
+    margin: 0 auto 15px auto;
+}
+
+.chat-tab { 
+    padding: 6px 20px; 
+    background: transparent; 
+    border-radius: 15px; 
+    margin: 0; 
+    font-size: 11px; 
+    color: #666;
+cursor: pointer; 
+    transition: all 0.3s;
+}
+
+.chat-tab.active-tab { 
+    background: #d4af37; 
+    color: #000; 
+    font-weight: bold;
+}
+
+.chat-container { display: flex; flex-direction: column; gap: 12px; margin-top: 10px; }
+.msg-row { display: flex; width: 100%; margin-bottom: 5px;
+}
+.msg-row.left { justify-content: flex-start; }
+.msg-row.right { justify-content: flex-end; }
+
+.msg-bubble { 
+    max-width: 80%; 
+    padding: 10px 14px;
+border-radius: 12px; 
+    font-size: 12px; 
+    line-height: 1.5; 
+    position: relative; 
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* User (左侧) */
+.msg-row.left .msg-bubble { 
+    background: #2a2a2a; 
+    color: #ccc; 
+    border: 1px solid #333; 
+    border-bottom-left-radius: 2px;
+}
+
+/* Aventurine (右侧) */
+.msg-row.right .msg-bubble { 
+    background: linear-gradient(135deg, #b89648, #8a6e3e); 
+    color: #111; 
+    font-weight: 500;
+    border-bottom-right-radius: 2px;
+}
+
+.msg-meta { font-size: 8px; color: #444; margin-top: 4px; text-align: right; }
+.msg-row.right .msg-meta { color: #555;
+}
+
+.chat-section-title { 
+    text-align: center; 
+    font-size: 9px; 
+    color: #444; 
+    margin: 20px 0 10px 0; 
+    text-transform: uppercase;
+letter-spacing: 1px;
+}
+.chat-section-title::before, .chat-section-title::after { background: #222; }
+
+/* =========================================
+   模块：情侣空间
+   ========================================= */
+.couple-header { 
+    background: linear-gradient(to bottom, #1a1a1a, #000);
+height: 120px; 
+    border-radius: 8px 8px 0 0; 
+    position: relative; 
+    margin: -18px -18px 40px -18px; 
+    border-bottom: 1px solid #d4af37;
+    /* 新增居中布局 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.couple-avatars {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.c-avatar { 
+    width: 60px; 
+    height: 60px; 
+    border-radius: 50%; 
+    border: 2px solid #000; 
+    background-size: cover;
+    background-position: center;
+font-size: 0; /* 隐藏文字 */
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+}
+  
+  
+
+/* 头像替换 */
+.c-avatar:first-child {
+    background-image: url('https://youke.xn--y7xa690gmna.cn/s1/2026/02/04/6982d4672b9bb.webp');
+/* 砂金 */
+}
+.c-avatar:last-child {
+    background-image: url('https://youke.xn--y7xa690gmna.cn/s1/2026/02/04/69831b347b227.webp'); /* User */
+    border-color: #d4af37;
+}
+
+.heart-icon { 
+    font-size: 16px; 
+    color: #d4af37; 
+    margin: 0 15px;
+}
+
+.stat-row { 
+    border-bottom: 1px solid #222; 
+    color: #888; 
+    padding: 12px 0;
+}
+.stat-row span:last-child { color: #ccc;
+}
+
+/* =========================================
+   底部导航
+   ========================================= */
+.nav-bar { 
+    height: 80px; 
+    background: #0f0f0f;
+border-top: 1px solid #222; 
+    display: flex; 
+    justify-content: space-around; 
+    align-items: flex-start; 
+    padding-top: 15px; 
+    padding-bottom: 20px; 
+    position: absolute; 
+    bottom: 0; 
+    width: 100%;
+z-index: 99; 
+    box-shadow: 0 -5px 20px rgba(0,0,0,0.5); 
+}
+
+.nav-item { 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center;
+font-size: 9px; 
+    color: #444; 
+    cursor: pointer; 
+    width: 20%; 
+    transition: all 0.3s;
+}
+
+.nav-item.active { 
+    color: #d4af37;
+transform: translateY(-2px); 
+}
+.nav-item.active .nav-icon { text-shadow: 0 0 10px rgba(212, 175, 55, 0.4); }
+.nav-icon { font-size: 18px; margin-bottom: 4px;
+filter: grayscale(100%); transition: filter 0.3s; }
+.nav-item.active .nav-icon { filter: grayscale(0%);
+}
+
+/* =========================================
+   SETUP MODAL (弹窗)
+   ========================================= */
+#setup-modal {
+    position: absolute;
+    top: 0;
+left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.95);
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+backdrop-filter: blur(10px);
+}
+
+.setup-card {
+    background: #1a1a1a;
+    border: 1px solid #d4af37;
+    padding: 30px;
+    border-radius: 12px;
+    width: 100%;
+box-shadow: 0 0 30px rgba(212, 175, 55, 0.1);
+    text-align: center;
+}
+
+.setup-title {
+    color: #d4af37;
+    font-size: 18px;
+margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 10px;
+}
+
+.setup-input-group {
+    margin-bottom: 15px;
+text-align: left;
+}
+
+.setup-label {
+    color: #888;
+    font-size: 10px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.setup-input {
+    width: 100%;
+    background: #0f0f0f;
+    border: 1px solid #333;
+    color: #fff;
+    padding: 10px;
+    border-radius: 4px;
+outline: none;
+    font-size: 14px;
+}
+
+.setup-input:focus {
+    border-color: #d4af37;
+}
+
+.setup-btn {
+    margin-top: 10px;
+    background: #d4af37;
+color: #000;
+    border: none;
+    padding: 12px;
+    width: 100%;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+transition: background 0.2s;
+}
+
+.setup-btn:hover {
+    background: #c5a028;
+}
+
+/* 页面切换动画 */
+.page-section { display: none;
+animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+.page-section.active-page { display: block; }
+@keyframes slideUp { from { opacity: 0; transform: translateY(20px);
+} to { opacity: 1; transform: translateY(0); } }
+
+</style>
+<script>
+// 初始化逻辑：处理弹窗和文本替换
+document.addEventListener('DOMContentLoaded', function() {
+    // 创建弹窗 HTML
+    const modalHTML = `
+    <div id="setup-modal">
+        <div class="setup-card">
+            <div class="setup-title">Identity Registration</div>
+            <div class="setup-input-group">
+                <label class="setup-label">NAME (YOUR NAME)</label>
+                
+<input type="text" id="input-name" class="setup-input" placeholder="输入你的名字">
+            </div>
+            <div class="setup-input-group">
+                <label class="setup-label">BIRTHDAY (MM-DD)</label>
+                <input type="text" id="input-birth" class="setup-input" placeholder="例如: 10-15">
+            </div>
+            <button class="setup-btn" onclick="completeSetup()">Sign Contract</button>
+     
+   </div>
+    </div>`;
+  
+    
+    // 插入弹窗到 body
+    document.querySelector('.phone-wrapper').insertAdjacentHTML('beforeend', modalHTML);
+});
+// 遍历替换文本节点，不破坏HTML结构
+function replaceTextInNode(node, target, replacement) {
+    if (node.nodeType === 3) { // Text node
+        node.nodeValue = node.nodeValue.replace(new RegExp(target, 'g'), replacement);
+} else {
+        node.childNodes.forEach(child => replaceTextInNode(child, target, replacement));
+}
+}
+
+function completeSetup() {
+    const nameInput = document.getElementById('input-name').value;
+    const birthInput = document.getElementById('input-birth').value;
+// 如果没有输入，使用默认
+    const newName = nameInput.trim() || "箬云"; 
+    const newBirth = birthInput.trim() || "10-15";
+const contentArea = document.querySelector('.phone-wrapper'); // 限制替换范围在手机内
+
+    // 1. 替换名字 "箬云"
+    replaceTextInNode(contentArea, '箬云', newName);
+// 2. 替换生日日期 (原代码中是 10-15)
+    replaceTextInNode(contentArea, '10-15', newBirth);
+// 3. 隐藏弹窗
+    const modal = document.getElementById('setup-modal');
+    modal.style.opacity = '0';
+    modal.style.transition = 'opacity 0.5s';
+setTimeout(() => {
+        modal.remove();
+    }, 500);
+}
+
+function enterApp() { document.getElementById('screen-welcome').style.transform = 'translateY(-100%)'; document.getElementById('screen-app').style.display = 'flex'; changeTab('sweet'); }
+function changeTab(tabId) {
+    document.querySelectorAll('.page-section').forEach(el => el.classList.remove('active-page'));
+document.getElementById('page-' + tabId).classList.add('active-page');
+    document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+    document.getElementById('nav-' + tabId).classList.add('active');
+    document.querySelector('.content-area').scrollTop = 0;
+}
+function toggleChat(type) {
+    document.getElementById('chat-history').style.display = type === 'history' ? 'block' : 'none';
+document.getElementById('chat-diary').style.display = type === 'diary' ? 'block' : 'none';
+    document.querySelectorAll('.chat-tab').forEach(el => el.classList.remove('active-tab'));
+    event.target.classList.add('active-tab');
+}
+</script>
+</head>
+<body>
+<div class="phone-wrapper">
+    <div class="status-bar">
+        <span>13:14</span>
+        <span>IPC Network 5G</span>
+    </div>
+
+    <div id="screen-welcome" onclick="enterApp()">
+        <div class="avatar-large">♠️</div>
+        <div class="welcome-text">Aventurine</div>
+        <div class="welcome-bio">"All in on you, my little chip."
+(☆ω☆)</div>
+        <div class="inner-thought-bubble">
+           看起来是纯爱模式？呵，也好。把她锁在这个粉红色的笼子里，总比让别人觊觎要好。只要她点开，这辈子都别想从我手里“注销”。
+        </div>
+        <div class="tap-hint">TAP TO UNLOCK DESTINY</div>
+    </div>
+
+    <div id="screen-app">
+        <div class="content-area">
+           
+          <div id="page-sweet" class="page-section">
+          <div class="card">
+        
+  <div class="card-header"><span>毕业典礼</span> <span class="card-time">3小时前</span></div>
+          <div class="moment-img" style="background-color: #ffeff5; color: #ff69b4;">[照片：你穿着学士服笑得很甜，砂金站在旁边帮你整理领口]</div>
+          <div class="card-content">终于毕业了，我家的小姑娘长大了。以后的路，哥哥...不，【砂金】会一直陪着你走。🎓✨</div>
+          <div class="char-thought">终于成年了。这意味着法律的保护期结束了。那些围着你转的所谓“同学”，我会一个个清理干净。</div>
+          </div>
+          <div class="card">
+          <div class="card-header"><span>爱心晚餐</span> <span class="card-time">昨天 20:00</span></div>
+          <div class="moment-img" style="background-color: #f0fff0; color: #3cb371;">[照片：满桌的昂贵海鲜，你正低头啃螃蟹]</div>
+        
+  <div class="card-content">看来很喜欢吃这个？下次把那个厨师直接请到家里来。看你吃东西的样子真解压。😊</div>
+          <div class="char-thought">多吃点，把你养得离不开这种生活，离不开我的供给。这样就算我想放手，箬云的胃也会替你留下来。</div>
+          </div>
+          <div class="card">
+          <div class="card-header"><span>新礼物</span> <span class="card-time">2天前</span></div>
+          <div class="moment-img" style="background-color: #e6e6fa;
+color: #9370db;">[照片：一条镶嵌着绿色宝石的项链戴在你脖子上]</div>
+          <div class="card-content">很衬你的肤色。虽然不是很贵重，但我觉得很适合日常戴。记得不要摘下来哦。🔒</div>
+          <div class="char-thought">那是项圈。那个绿宝石里藏着定位器，无论你在哪，都在我的监控之下。</div>
+          </div>
+          <div class="card">
+          <div class="card-header"><span>游乐园</span> <span class="card-time">上周六</span></div>
+          <div class="moment-img" style="background-color: #fffacd;
+color: #daa520;">[照片：你在旋转木马上回头，砂金拿着冰淇淋在下面等你]</div>
+          <div class="card-content">虽然我不喜欢这种幼稚的地方，但只要你开心，我也愿意做那个拿包的人。🎡</div>
+          <div class="char-thought">看着那些男人盯着你的眼神，我真想把整个游乐园买下来清场。下次...只准在我面前露出那种笑容。</div>
+          </div>
+          <div class="card">
+          <div class="card-header"><span>生病</span> <span class="card-time">2周前</span></div>
+          <div class="moment-img" style="background-color: #f0f8ff;
+color: #4682b4;">[照片：你躺在床上睡着了，一只手被砂金握着]</div>
+          <div class="card-content">以后不许再踢被子了。守了一整晚，不过退烧了就好。💊</div>
+          <div class="char-thought">那种毫无防备、全身心依赖我的样子...太诱人了。真希望你永远这么虚弱，只能依偎在我怀里，哪里也去不了。</div>
+          </div>
+          <div class="card">
+          <div class="card-header"><span>雨天</span> <span class="card-time">1个月前</span></div>
+          <div class="moment-img" style="background-color: #f5f5f5;
+color: #888;">[照片：两把伞，但你们挤在一把伞下]</div>
+          <div class="card-content">明明有两把伞，非要挤在一起。不过...雨声很好听，你也...很香。☔</div>
+          <div class="char-thought">湿透的衣服贴在身上，勾勒出的曲线...我当时用了多大的自制力才没在车里直接办了你？你这个没自觉...</div>
+          </div>
+          <div class="card">
+          <div class="card-header"><span>初雪</span> <span class="card-time">去年冬天</span></div>
+          <div class="moment-img" style="background-color: #fffafa;
+color: #b0c4de;">[照片：你的手放在他的大衣口袋里]</div>
+          <div class="card-content">手冷就直接伸进来。听说初雪的时候在一起的人会永远在一起？❄️</div>
+          <div class="char-thought">就算没有初雪，你也必须永远和我在一起。哪怕是用不好的方式，我也要把你绑在这个“永远”里。</div>
+          </div>
+          </div>
+
+          <div id="page-anniversary" class="page-section">
+          <div class="card">
+          <div class="card-header">📌 命运的起点</div>
+          <div class="anniversary-item">
+          <span 
+class="anniversary-tag">收养日</span> <span class="anniversary-date">20XX-05-20</span> <br>
+          <span class="card-time">提醒：每年0点 | 重要度：⭐⭐⭐⭐⭐</span>
+          </div>
+          <div class="anniversary-item">
+          <span class="anniversary-tag">改名日</span> <span class="anniversary-date">20XX-05-21</span> <br>
+          <span class="card-time">提醒：无 | 重要度：⭐⭐⭐⭐</span>
+          </div>
+          <div class="anniversary-item">
+          <span class="anniversary-tag">第一次叫哥哥</span> <span class="anniversary-date">20XX-06-01</span> <br>
+    
+      <span class="card-time">提醒：不提醒 | 重要度：⭐⭐⭐⭐⭐</span>
+          </div>
+          <div class="char-thought">那一天，我把你从那个烂泥塘里带出来，把你洗干净。</div>
+          </div>
+          <div class="card">
+          <div class="card-header">🎉 专属节日</div>
+          <div class="anniversary-item">
+          <span class="anniversary-tag">你的生日</span> 每年<span class="anniversary-date">10-15</span> <br>
+          <span class="card-time">提醒：提前一个月筹备 |
+重要度：⭐⭐⭐⭐⭐</span>
+          </div>
+          <div class="anniversary-item">
+          <span class="anniversary-tag">情人节</span> 每年<span class="anniversary-date">02-14</span> <br>
+          <span class="card-time">提醒：清场餐厅 |
+重要度：⭐⭐⭐⭐</span>
+          </div>
+          <div class="anniversary-item">
+          <span class="anniversary-tag">卡卡瓦节</span> 每年<span class="anniversary-date">05-05</span> <br>
+          <span class="card-time">提醒：带你回看雨 |
+重要度：⭐⭐⭐</span>
+          </div>
+          <div class="char-thought">你的生日必须是全宇宙最盛大的，我要让所有人都嫉妒你，让你习惯了这种奢华后，再也看不上那些穷小子的廉价浪漫。</div>
+          </div>
+          <div class="card">
+          <div class="card-header">🔒 只有我们知道</div>
+          <div class="anniversary-item">
+          <span class="anniversary-tag">第一次越界</span> <span class="anniversary-date">20XX-09-09</span> <br>
+          <span class="card-time">提醒：每晚复盘 |
+重要度：⭐⭐⭐⭐⭐</span>
+          </div>
+          <div class="anniversary-item">
+          <span class="anniversary-tag">第一次留宿</span> <span class="anniversary-date">20XX-11-11</span> <br>
+          <span class="card-time">提醒：更换床单 |
+重要度：⭐⭐⭐⭐</span>
+          </div>
+          <div class="anniversary-item">
+          <span class="anniversary-tag">第一次接吻</span> <span class="anniversary-date">20XX-12-24</span> <br>
+          <span class="card-time">提醒：回味 |
+重要度：⭐⭐⭐⭐⭐</span>
+          </div>
+          <div class="char-thought">你以为那是醉酒后的意外？呵，那是我精心计算的局。</div>
+          </div>
+          <div class="card">
+          <div class="card-header">💉 刻印</div>
+          <div class="anniversary-item">
+          <span class="anniversary-tag">看到烙印</span> <span class="anniversary-date">20XX-08-01</span> <br>
+          <span class="card-time">提醒：无 |
+重要度：⭐</span>
+          </div>
+          <div class="anniversary-item">
+          <span class="anniversary-tag">咬痕消退</span> <span class="anniversary-date">20XX-09-15</span> <br>
+          <span class="card-time">提醒：需要补上 |
+重要度：⭐⭐⭐⭐</span>
+          </div>
+          <div class="anniversary-item">
+          <span class="anniversary-tag">指尖触碰</span> <span class="anniversary-date">20XX-07-07</span> <br>
+          <span class="card-time">提醒：心悸 |
+重要度：⭐⭐⭐</span>
+          </div>
+          <div class="char-thought">这辈子我不仅是公司的奴隶，也是你欲望的奴隶。但我会把你拖下来，让你也成为我的。</div>
+          </div>
+          <div class="card">
+          <div class="card-header">🚫 违规记录</div>
+          <div class="anniversary-item">
+          <span class="anniversary-tag">晚归超1小时</span> <span class="anniversary-date">3</span>次 <br>
+          <span class="card-time">提醒：加倍惩罚 |
+重要度：⭐⭐</span>
+          </div>
+          <div class="anniversary-item">
+          <span class="anniversary-tag">提及别的男人</span> <span class="anniversary-date">12</span>次 <br>
+          <span class="card-time">提醒：狠狠堵嘴 |
+重要度：⭐⭐⭐⭐⭐</span>
+          </div>
+          <div class="anniversary-item">
+          <span class="anniversary-tag">不接电话</span> <span class="anniversary-date">1</span>次 <br>
+          <span class="card-time">提醒：定位追踪 |
+重要度：⭐⭐⭐⭐</span>
+          </div>
+          <div class="char-thought">每一次违规，我都记在账上。别以为我会忘，我是个记仇的商人。</div>
+          </div>
+          </div>
+
+          <div id="page-album" class="page-section">
+          <div class="card">
+          <div class="photo-grid">
+          <div style="background:#000; color:#fff; padding:20px; text-align:center; border-radius:8px;">[照片1：你趴在书桌上午睡，侧脸压出红印，嘴角还有一点口水渍]</div>
+          
+<div class="photo-desc">时间：午后14:00 | 地点：书房</div>
+          <div class="card-content">文字描述：你太累睡着了，阳光刚好打在你睫毛上。我把文件推开，就这样看了你一个下午，那几份合同都没心思看。</div>
+          <div class="char-thought">真的很想趁你睡着做点什么...比如吻醒你，或者解开那颗扣得太紧的扣子。但我忍住了，这种偷窥的快感...让人上瘾。</div>
+           
+          <div style="background:#000; color:#fff; padding:20px; text-align:center; border-radius:8px;">[照片2：浴室磨砂玻璃上透出的模糊身影，只有一只手按在玻璃上]</div>
+          <div class="photo-desc">时间：晚上22:30 |
+地点：主卧浴室</div>
+          <div class="card-content">文字描述：你说忘了拿浴巾，让我递进去。我站在门口，看着那层雾气上的手印，听着里面的水声，喉咙干得要命。</div>
+          <div class="char-thought">如果我当时推门进去，你会尖叫还是会顺从？那扇门没有锁，我知道，你也知道。我们在玩一种名为“矜持”的危险游戏。...我后悔了，我早该推门进去的。</div>
+
+          <div style="background:#000; color:#fff; padding:20px; text-align:center; border-radius:8px;">[照片3：你试穿我为你买的露背晚礼服，镜子里的你有些羞涩]</div>
+          <div class="photo-desc">时间：傍晚18:00 |
+地点：衣帽间</div>
+          <div class="card-content">文字描述：黑色的丝绒衬得你皮肤白得发光。我站在你身后帮你拉拉链，指尖划过你的脊椎，你颤抖了一下。</div>
+          <div class="char-thought">那一刻我只想把这件昂贵的礼服撕碎。你的背后太漂亮了，漂亮得想让我在上面留下我的牙印。</div>
+
+          <div style="background:#000; color:#fff; padding:20px; text-align:center; border-radius:8px;">[照片4：你喝醉了，脸红红地抱着我的脖子撒娇]</div>
+          <div class="photo-desc">时间：凌晨01:00 |
+地点：酒吧包厢</div>
+          <div class="card-content">文字描述：你非要说我是个大坏蛋，还用脸蹭我的颈窝。我把你抱起来走出酒吧，所有人都在看我们，但我只看得到你。</div>
+          <div class="char-thought">你醉酒的样子当然只能被我看见。如果当时有哪个不长眼的男人敢多看一眼，我就挖了他的眼睛。</div>
+
+          <div style="background:#000; color:#fff; padding:20px; text-align:center; border-radius:8px;">[照片5：早晨醒来，你穿着我的衬衫，显得空荡荡的]</div>
+          <div class="photo-desc">时间：清晨07:30 |
+地点：我的床</div>
+          <div class="card-content">文字描述：衬衫下摆堪堪遮住大腿，你在厨房给我倒牛奶。那是我想象过无数次的画面，终于具象化了。</div>
+          <div class="char-thought">这件衬衫我不打算洗了。上面全是你的味道。看着你穿着我的衣服，就像你已经...和我....。晚上，我会拿着那件衣服...</div>
+          </div>
+          </div>
+          </div>
+
+          <div id="page-whispers" class="page-section">
+          <div class="chat-tabs">
+          <span class="chat-tab active-tab" onclick="toggleChat('history')">情侣对话</span>
+          <span class="chat-tab" 
+onclick="toggleChat('diary')">私密日记</span>
+          </div>
+
+          <div id="chat-history" class="chat-container">
+          <div class="chat-section-title">暧昧期：名为“兄妹”的界限</div>
+          <div class="msg-row left"><div class="msg-bubble">哥，这道题 I won't do it... come back and teach me. 🥺</div><div class="msg-meta">19:30</div></div>
+          <div class="msg-row right"><div class="msg-bubble">叫声好听的就回。还有，别找那个拉帝奥，他只会骂你笨。</div><div class="msg-meta">19:32</div></div>
+          <div class="msg-row left"><div class="msg-bubble">砂金哥哥最好了！快点回来！</div><div class="msg-meta">19:33</div></div>
+          <div class="msg-row right"><div class="msg-bubble">呵，等着。给你带了蛋糕。</div><div class="msg-meta">19:35</div></div>
+          <div 
+class="msg-row left"><div class="msg-bubble">对了，托帕姐姐今天夸我衣服好看。</div><div class="msg-meta">19:36</div></div>
+          <div class="msg-row right"><div class="msg-bubble">...以后离她远点，公司的人都坏。</div><div class="msg-meta">19:37</div></div>
+          <div class="char-thought">蠢丫头，那个拉帝奥看你的眼神不对劲。还好你会求助于我。</div>
+
+          <div class="chat-section-title">确认关系：酒后的真言</div>
+          <div class="msg-row right"><div class="msg-bubble">昨天晚上的事，你记得多少？</div><div class="msg-meta">09:00</div></div>
+          <div class="msg-row left"><div class="msg-bubble">...都记得。我不敢看你了。🙈</div><div class="msg-meta">09:05</div></div>
+          <div class="msg-row right"><div class="msg-bubble">别躲。我是认真的。从今天起，我不做你哥哥了。</div><div class="msg-meta">09:06</div></div>
+          <div class="msg-row left"><div class="msg-bubble">那...做什么？</div><div class="msg-meta">09:07</div></div>
+     
+      <div class="msg-row right"><div class="msg-bubble">做你的对象，你的南鹏，你的老公。箬云...</div><div class="msg-meta">09:08</div></div>
+          <div class="msg-row left"><div class="msg-bubble">霸道...但我答应你。</div><div class="msg-meta">09:10</div></div>
+          <div class="char-thought">终于说出口了。那一刻我手都在抖，生怕你说“不”。但如果你不答应，结果都大差不差？</div>
+
+          <div class="chat-section-title">热恋期：失控的占有欲</div>
+          <div class="msg-row right"><div class="msg-bubble">你在哪？定位显示你在商场，和谁！！</div><div class="msg-meta">14:00</div></div>
+          <div class="msg-row left"><div class="msg-bubble">和闺蜜啦，你别老查岗！</div><div class="msg-meta">14:02</div></div>
+          <div class="msg-row right"><div class="msg-bubble">男闺蜜还是女闺蜜？拍个视频给我。</div><div class="msg-meta">14:03</div></div>
+          <div class="msg-row left"><div 
+class="msg-bubble">[视频通话：已拒绝] 哎呀你好烦，晚上回去补偿你行了吧！</div><div class="msg-meta">14:05</div></div>
+          <div class="msg-row right"><div class="msg-bubble">行。记住你说的话。。今晚别想睡了。</div><div class="msg-meta">14:06</div></div>
+          <div class="msg-row left"><div class="msg-bubble">流氓！</div><div class="msg-meta">14:07</div></div>
+          <div class="char-thought">只要你离开我的视线一秒，我就焦躁得想杀人。</div>
+
+          <div class="chat-section-title">重要事件：见家长(公司高层)</div>
+          <div class="msg-row left"><div class="msg-bubble">我也要去晚宴吗？可是石心十人他们看起来好凶...</div><div class="msg-meta">17:00</div></div>
+          <div class="msg-row right"><div class="msg-bubble">怕什么，有我在。你只要挽着我的手，笑就行了。</div><div class="msg-meta">17:02</div></div>
+          <div class="msg-row left"><div class="msg-bubble">翡翠女士会不会不喜欢我？</div><div class="msg-meta">17:03</div></div>
+      
+     <div class="msg-row right"><div class="msg-bubble">她不需要喜欢你。</div><div class="msg-meta">17:05</div></div>
+          <div class="msg-row left"><div class="msg-bubble">砂金...谢谢你。</div><div class="msg-meta">17:06</div></div>
+          <div class="msg-row right"><div class="msg-bubble">我不接受口头道谢。回去换那套黑色的礼服给我看。</div><div class="msg-meta">17:07</div></div>
+          <div class="char-thought">我要宣示主权。</div>
+
+          <div class="chat-section-title">私密话题：深夜的试探</div>
+          <div class="msg-row right"><div class="msg-bubble">睡了吗？我想你了...特别是你的腿。</div><div class="msg-meta">02:00</div></div>
+          <div class="msg-row left"><div class="msg-bubble">大半夜的你发什么疯...我在睡觉！</div><div class="msg-meta">02:02</div></div>
+          <div class="msg-row right"><div class="msg-bubble">门没锁吧？我过去了。</div><div 
+class="msg-meta">02:03</div></div>
+          <div class="msg-row left"><div class="msg-bubble">不行！明天还要上班！</div><div class="msg-meta">02:03</div></div>
+          <div class="msg-row right"><div class="msg-bubble">就抱一下。我不动。</div><div class="msg-meta">02:04</div></div>
+          <div class="msg-row left"><div class="msg-bubble">...信你个鬼。</div><div class="msg-meta">02:05</div></div>
+          <div class="char-thought">对不起我骗了你。但我知道你会开门的。那晚...抱歉，我认错，但是我不改。</div>
+
+          <div class="chat-section-title">近期对话：平淡中的疯狂</div>
+          <div class="msg-row left"><div class="msg-bubble">今晚想吃火锅~</div><div class="msg-meta">16:00</div></div>
+          <div class="msg-row right"><div class="msg-bubble">好，食材买好了。但是</div><div class="msg-meta">16:01</div></div>
+        
+   <div class="msg-row left"><div class="msg-bubble">但是什么？</div><div class="msg-meta">16:02</div></div>
+          <div class="msg-row right"><div class="msg-bubble">吃完不许找借口去书房躲着。今晚我要检查你的“身体状况”。</div><div class="msg-meta">16:03</div></div>
+          <div class="msg-row left"><div class="msg-bubble">...你好色哦。</div><div class="msg-meta">16:04</div></div>
+          <div class="msg-row right"><div class="msg-bubble">只对你色。快回来，想你了。</div><div class="msg-meta">16:05</div></div>
+          <div class="char-thought">平淡的日常？像一一直这样</div>
+          </div>
+
+          <div id="chat-diary" class="chat-container" style="display:none;">
+          <div class="card">
+       
+    <div class="card-header">📅 <span class="anniversary-date">20XX-05-20</span> 天气：晴</div>
+          <div class="card-content">今天把她接回来了。小小的，脏脏的，但是眼睛很亮。她说她没有家了。巧了，我也一样。那我们就做彼此的家人吧。</div>
+          <div class="char-thought">其实我是骗你的。我不需要家，我只需要一个不会背叛我的玩偶。但后来...</div>
+          </div>
+          <div class="card">
+          <div class="card-header">📅 <span class="anniversary-date">20XX-08-15</span> 天气：雷雨</div>
+          <div class="card-content">她今天被雷声吓哭了，钻进我被窝。她的身体好软，体温好高。我硬了一整晚，却还要假装若无其事地给她讲故事。我是圣人吗？</div>
+          <div class="char-thought">那一晚 I had 10,000 filthy thoughts in my head. 但我不能动，那时候还太早。耐心，卡卡瓦夏，耐心。</div>
+          </div>
+      
+     <div class="card">
+          <div class="card-header">📅 <span class="anniversary-date">20XX-12-31</span> 天气：雪</div>
+          <div class="card-content">跨年夜，她许愿说希望哥哥永远开心。傻丫头，只要你在，我就开心。但我想要的开心，可能和你理解的不太一样。</div>
+          <div class="char-thought">我想要的开心，是把你压在身下，看你为了我哭泣、颤抖、高潮。这种愿望，我敢告诉神明吗？</div>
+          </div>
+          <div class="card">
+          <div class="card-header">📅 <span class="anniversary-date">20XX-02-14</span> 天气：阴</div>
+          <div class="card-content">看到她收到了男同学的情书。我笑着说没关系，转头就把那小子的底细查了个底朝天。这种垃圾也配？</div>
+          <div class="char-thought">嫉妒像蛇一样啃噬着我的心脏。我想把她关起来，把她的眼睛蒙上，让她只看得到我。这种占有欲快把我逼疯了。</div>
+    
+       </div>
+          <div class="card">
+          <div class="card-header">📅 <span class="anniversary-date">20XX-06-01</span> 天气：晴</div>
+          <div class="card-content">终于，她是我的了。完全的，彻底的。那种填满空虚的感觉，好爽。</div>
+          <div class="char-thought">我在她身上留下了太多的痕迹，洗都洗不掉。喜欢</div>
+          </div>
+          <div class="card">
+          <div class="card-header">📅 <span class="anniversary-date">20XX-10-10</span> 天气：雨</div>
+          <div class="card-content">今天她问我爱不爱她。爱？这个词太轻了。</div>
+   
+        <div class="char-thought">如果有一天必须在我和世界之间做选择，我会毫不犹豫地毁了世界来换你。这不是爱，这是病态的共生。</div>
+          </div>
+          </div>
+          </div>
+
+          <div id="page-space" class="page-section">
+          <div class="card">
+          <div class="couple-header">
+            <div class="couple-avatars">
+                <div class="c-avatar">砂金</div>
+                <div class="heart-icon">❤️</div>
+                <div class="c-avatar">User</div>
+            </div>
+          </div>
+       
+    <div class="card-content" style="text-align:center; margin-top:30px; font-weight:bold;
+color:#d4af37;">已相爱 <span class="anniversary-date">5201314</span> 天 (心理时间)</div>
+          <div class="char-thought">实际上并没有那么久，但在我心里，从见你第一面起，我们就已经纠缠了几个世纪。</div>
+           
+          <div style="margin-top:20px;">
+          <div class="card-header">📊 恋爱数据</div>
+          <div class="stat-row"><span>亲密互动次数</span> <span class="anniversary-date">9999+</span></div>
+          <div class="stat-row"><span>共同消费金额</span> <span>[数据溢出]</span></div>
+          <div class="stat-row"><span>吵架次数</span> <span class="anniversary-date">0</span> (我单方面认错)</div>
+          <div class="stat-row"><span>吃醋次数</span> 每秒<span class="anniversary-date">1</span>次</div>
+   
+        <div class="stat-row"><span>想念频率</span> 每秒<span class="anniversary-date">1</span>次</div>
+          <div class="char-thought">爱是不能具象化的，你就当这里夸张了吧^_^</div>
+          </div>
+
+          <div style="margin-top:20px;">
+          <div class="card-header">⚙️ 隐私设置</div>
+          <div class="stat-row"><span>实时位置共享</span> <span style="color:green;">已开启 (强制)</span></div>
+          <div class="stat-row"><span>消费记录同步</span> <span style="color:green;">已开启</span></div>
+          <div class="stat-row"><span>异性拦截系统</span> <span style="color:green;">已开启 (强度proooooooomax)</span></div>
+      
+     <div class="stat-row"><span>私密相册锁</span> <span style="color:red;">仅我可见</span></div>
+          <div class="stat-row"><span>分手选项</span> <span style="color:#444;">已禁用 (灰色)</span></div>
+          <div class="char-thought">不许分手。</div>
+          </div>
+          </div>
+          </div>
+
+        </div>
+
+        <div class="nav-bar">
+          <div id="nav-sweet" class="nav-item active" onclick="changeTab('sweet')">
+       
+    <div class="nav-icon">🍩</div>
+          <span>甜蜜圈</span>
+          </div>
+          <div id="nav-anniversary" class="nav-item" onclick="changeTab('anniversary')">
+          <div class="nav-icon">📅</div>
+          <span>纪念日</span>
+          </div>
+          <div id="nav-album" class="nav-item" onclick="changeTab('album')">
+          <div class="nav-icon">📷</div>
+        
+   <span>私密相册</span>
+          </div>
+          <div id="nav-whispers" class="nav-item" onclick="changeTab('whispers')">
+          <div class="nav-icon">💬</div>
+          <span>悄悄话</span>
+          </div>
+          <div id="nav-space" class="nav-item" onclick="changeTab('space')">
+          <div class="nav-icon">🏠</div>
+          <span>情侣空间</span>
+          
+</div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
